@@ -21,11 +21,11 @@
   "email":    "nguyenquocminh.trading@gmail.com",
   "photo":    "assets/images/headshot.jpg",
   "cvList": [
-    { "title": "Automation Engineer CV", "file": "assets/cv/Nguyen_Quoc_Minh_Financial_Analyst_CV.pdf", "role": "Process Automation & Integration" },
-    { "title": "Business Systems Analyst CV", "file": "assets/cv/Nguyen_Quoc_Minh_Business_Analyst_CV.pdf", "role": "Systems & Financial Workflows" }
+    { "title": "Automation & Systems Integration CV", "file": "assets/cv/Nguyen_Quoc_Minh_Financial_Analyst_CV.pdf", "role": "Process Automation · APIs · Data Pipelines" },
+    { "title": "Financial Systems & Analytics CV", "file": "assets/cv/Nguyen_Quoc_Minh_Business_Analyst_CV.pdf", "role": "Financial Modeling · Reconciliation · Quant" }
   ],
   "stats": [
-    { "label": { "en": "Hours Saved / Mo", "vi": "Giờ Tiết Kiệm / Tháng" }, "value": 160, "suffix": "+ hrs" },
+    { "label": { "en": "Hours Saved / Mo", "vi": "Giờ Tiết Kiệm / Tháng" }, "value": 160, "suffix": "+ hrs/mo" },
     { "label": { "en": "Data Accuracy", "vi": "Độ Chính Xác Dữ Liệu" }, "value": 99.8, "suffix": "%" },
     { "label": { "en": "Integrated Systems", "vi": "Hệ Thống Tích Hợp" }, "value": 12, "suffix": "+" },
     { "label": { "en": "Automated Workflows", "vi": "Quy Trình Tự Động Hóa" }, "value": 25, "suffix": "+" }

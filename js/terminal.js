@@ -66,6 +66,41 @@ const Terminal = {
       });
     });
 
+    // Dual Mode Switcher (Terminal vs Executive ROI)
+    const btnTerminal = document.getElementById('btn-hero-mode-terminal');
+    const btnExec = document.getElementById('btn-hero-mode-executive');
+    const viewTerminal = document.getElementById('hero-view-terminal');
+    const viewExec = document.getElementById('hero-view-executive');
+    const badgeInd = document.getElementById('hero-badge-indicator');
+
+    if (btnTerminal && btnExec && viewTerminal && viewExec) {
+      btnTerminal.addEventListener('click', () => {
+        btnTerminal.style.background = '#2563EB';
+        btnTerminal.style.color = '#FFFFFF';
+        btnExec.style.background = 'transparent';
+        btnExec.style.color = '#94A3B8';
+        viewTerminal.style.display = 'block';
+        viewExec.style.display = 'none';
+        if (badgeInd) {
+          badgeInd.textContent = 'SIMULATED TELEMETRY';
+          badgeInd.style.color = '#22C55E';
+        }
+      });
+
+      btnExec.addEventListener('click', () => {
+        btnExec.style.background = '#2563EB';
+        btnExec.style.color = '#FFFFFF';
+        btnTerminal.style.background = 'transparent';
+        btnTerminal.style.color = '#94A3B8';
+        viewTerminal.style.display = 'none';
+        viewExec.style.display = 'block';
+        if (badgeInd) {
+          badgeInd.textContent = 'EXECUTIVE SUMMARY';
+          badgeInd.style.color = '#38BDF8';
+        }
+      });
+    }
+
     // Auto-run first command with a gentle delay
     setTimeout(() => {
       this.runCommand('cashew-ocr');

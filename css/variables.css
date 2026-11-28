@@ -4,46 +4,46 @@
    ============================================================ */
 
 :root {
-  /* ── Corporate Technology × Financial Engineering Palette ──── */
-  --color-brand-deep:    #1E293B;
-  --color-brand-dark:    #1E3A8A;
+  /* ── Template 2: Platinum Minimalist & Royal Blue (Stripe/Bloomberg Style) ──── */
+  --color-brand-deep:    #0B1120;
+  --color-brand-dark:    #0F172A;
   --color-brand-accent:  #2563EB;
-  --color-brand-light:   #DCEBFA;
+  --color-brand-light:   #EFF6FF;
   --color-brand-teal:    #0D9488;
 
-  /* ── Light Theme (Executive Corporate Standard) ────────── */
+  /* ── Light Theme (Pristine Platinum Executive) ──────────── */
   --color-bg:            #FFFFFF;
-  --color-bg-secondary:  #F1F3F5;
-  --color-bg-tertiary:   #E2E8F0;
+  --color-bg-secondary:  #F8FAFC;
+  --color-bg-tertiary:   #F1F5F9;
   --color-surface:       #FFFFFF;
   --color-surface-raised:#FFFFFF;
   --color-border:        #E2E8F0;
-  --color-border-subtle: #EDF2F7;
+  --color-border-subtle: #F1F5F9;
   --color-divider:       #E2E8F0;
 
-  --color-text-primary:  #202938;
-  --color-text-secondary:#64748B;
+  --color-text-primary:  #0F172A;
+  --color-text-secondary:#475569;
   --color-text-muted:    #94A3B8;
   --color-text-inverse:  #FFFFFF;
   --color-text-accent:   #2563EB;
-  --color-text-code:     #1E293B;
+  --color-text-code:     #0F172A;
 
   --color-accent:        #2563EB;
   --color-accent-hover:  #1D4ED8;
-  --color-accent-subtle: #DCEBFA;
-  --color-accent-border: rgba(37, 99, 235, 0.25);
+  --color-accent-subtle: #EFF6FF;
+  --color-accent-border: rgba(37, 99, 235, 0.20);
 
   /* ── Status Colors ────────────────────────────────────── */
   --color-success:       #16A34A;
-  --color-success-bg:    #DCFCE7;
+  --color-success-bg:    #F0FDF4;
   --color-warning:       #D97706;
-  --color-warning-bg:    #FEF3C7;
+  --color-warning-bg:    #FFFBEB;
   --color-info:          #2563EB;
-  --color-info-bg:       #DCEBFA;
+  --color-info-bg:       #EFF6FF;
   --color-danger:        #DC2626;
-  --color-danger-bg:     #FEE2E2;
+  --color-danger-bg:     #FEF2F2;
 
-  /* ── Sidebar (Corporate Clean Light / Dark Dual Tone) ── */
+  /* ── Sidebar (Refined Slate Dark) ──────────────────────── */
   --sidebar-bg:          #0F172A;
   --sidebar-border:      rgba(255, 255, 255, 0.08);
   --sidebar-text:        #94A3B8;

@@ -241,15 +241,15 @@
                   <a href="assets/cv/Nguyen_Quoc_Minh_Financial_Analyst_CV.pdf" download class="cv-menu-item" style="display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;color:#F1F5F9;text-decoration:none;font-size:12.5px;transition:background 0.2s;" onmouseover="this.style.background='rgba(37,99,235,0.2)'" onmouseout="this.style.background='transparent'">
                     <span style="font-size:16px;">⚡</span>
                     <div>
-                      <div style="font-weight:600;" data-i18n="cv_fa_title">Automation Engineer CV</div>
-                      <div style="font-size:10px;color:#94A3B8;" data-i18n="cv_fa_sub">Process Automation & Integration</div>
+                      <div style="font-weight:600;" data-i18n="cv_fa_title">Automation & Systems CV</div>
+                      <div style="font-size:10px;color:#94A3B8;" data-i18n="cv_fa_sub">Process Automation · APIs · Data Pipelines</div>
                     </div>
                   </a>
                   <a href="assets/cv/Nguyen_Quoc_Minh_Business_Analyst_CV.pdf" download class="cv-menu-item" style="display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;color:#F1F5F9;text-decoration:none;font-size:12.5px;transition:background 0.2s;" onmouseover="this.style.background='rgba(37,99,235,0.2)'" onmouseout="this.style.background='transparent'">
-                    <span style="font-size:16px;">💼</span>
+                    <span style="font-size:16px;">📊</span>
                     <div>
-                      <div style="font-weight:600;" data-i18n="cv_ba_title">Business Systems Analyst CV</div>
-                      <div style="font-size:10px;color:#94A3B8;" data-i18n="cv_ba_sub">Systems & Financial Workflows</div>
+                      <div style="font-weight:600;" data-i18n="cv_ba_title">Financial Systems & Analytics CV</div>
+                      <div style="font-size:10px;color:#94A3B8;" data-i18n="cv_ba_sub">Financial Modeling · Reconciliation · Quant</div>
                     </div>
                   </a>
                 </div>
@@ -282,33 +282,67 @@
             </div>
           </div>
 
-          <!-- Top Right: Interactive Live Engineering Terminal -->
+          <!-- Top Right: Dual-Mode Engineering Console (Terminal Sandbox & Executive Value Map) -->
           <div class="bento-terminal-cell">
             <div class="border-beam-card" id="recruiter-terminal">
               <div class="border-beam-inner">
-                <div class="window-header">
-                  <div class="window-controls">
+                <!-- Dual Mode Header Switcher -->
+                <div class="window-header" style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.08);padding:8px 12px;">
+                  <div class="window-controls" style="display:flex;gap:6px;align-items:center;">
                     <span class="window-dot window-dot-red"></span>
                     <span class="window-dot window-dot-yellow"></span>
                     <span class="window-dot window-dot-green"></span>
                   </div>
-                  <div class="window-title">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-                    <span data-i18n="terminal_title">nqm-pipeline-sim · dry-run sandbox</span>
+                  
+                  <!-- Switcher Tabs -->
+                  <div style="display:flex;gap:4px;background:rgba(255,255,255,0.06);padding:2px;border-radius:6px;" id="hero-dual-switcher">
+                    <button id="btn-hero-mode-terminal" class="active" style="border:none;background:#2563EB;color:#FFFFFF;padding:4px 10px;border-radius:4px;font-size:11px;font-family:var(--font-mono);font-weight:600;cursor:pointer;">
+                      ▶ Live Pipeline
+                    </button>
+                    <button id="btn-hero-mode-executive" style="border:none;background:transparent;color:#94A3B8;padding:4px 10px;border-radius:4px;font-size:11px;font-family:var(--font-sans);font-weight:600;cursor:pointer;">
+                      📊 Executive ROI
+                    </button>
                   </div>
-                  <span class="badge" style="background:rgba(52,211,153,0.15);color:#34D399;font-size:9.5px;padding:2px 6px;margin-left:auto;" data-i18n="terminal_badge">SIMULATED WORKFLOW</span>
+
+                  <span class="badge" id="hero-badge-indicator" style="background:rgba(34,197,94,0.15);color:#22C55E;font-size:9.5px;padding:2px 6px;">SIMULATED TELEMETRY</span>
                 </div>
 
-                <div class="terminal-body">
-                  <!-- Live streaming lines injected via terminal.js -->
+                <!-- VIEW 1: Live Terminal Sandbox -->
+                <div id="hero-view-terminal">
+                  <div class="terminal-body" style="height:190px;overflow-y:auto;padding:12px;font-family:var(--font-mono);font-size:12px;line-height:1.7;">
+                    <!-- Live streaming lines injected via terminal.js -->
+                  </div>
+
+                  <div class="terminal-chips" style="padding:8px 12px;border-top:1px solid rgba(255,255,255,0.06);display:flex;gap:6px;flex-wrap:wrap;">
+                    <span style="font-size:10px;color:rgba(255,255,255,0.4);font-family:var(--font-mono);align-self:center;margin-right:4px;">RUN PIPELINE:</span>
+                    <button class="terminal-chip-btn" data-cmd="cashew-ocr">▶ Cashew OCR</button>
+                    <button class="terminal-chip-btn" data-cmd="fund-risk">▶ Fund Risk</button>
+                    <button class="terminal-chip-btn" data-cmd="token-health">▶ OAuth Engine</button>
+                  </div>
                 </div>
 
-                <div class="terminal-chips">
-                  <span style="font-size:10px;color:rgba(255,255,255,0.4);font-family:var(--font-mono);align-self:center;margin-right:4px;" data-i18n="terminal_run_label">RUN DRY-RUN:</span>
-                  <button class="terminal-chip-btn" data-cmd="cashew-ocr" data-i18n="terminal_chip_cashew">▶ Cashew OCR Pipeline</button>
-                  <button class="terminal-chip-btn" data-cmd="fund-risk" data-i18n="terminal_chip_fund">▶ Fund Risk Model</button>
-                  <button class="terminal-chip-btn" data-cmd="token-health" data-i18n="terminal_chip_token">▶ Token Self-Healing</button>
+                <!-- VIEW 2: Executive Impact & Business Value Matrix (For CEO / CFO / Management) -->
+                <div id="hero-view-executive" style="display:none;padding:16px;background:#090D16;color:#F8FAFC;font-family:var(--font-sans);height:242px;overflow-y:auto;">
+                  <div style="font-size:11px;text-transform:uppercase;color:#38BDF8;font-weight:700;letter-spacing:0.06em;margin-bottom:8px;">
+                    Executive Value &amp; Operational Risk Mitigation
+                  </div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+                    <div style="background:#0F172A;border:1px solid rgba(255,255,255,0.06);border-radius:6px;padding:8px 10px;">
+                      <div style="color:#94A3B8;font-size:10px;text-transform:uppercase;">Monthly Labor Cost</div>
+                      <div style="color:#22C55E;font-weight:700;font-size:14px;">Cut by 160+ hrs</div>
+                      <div style="color:#64748B;font-size:9.5px;">Automated invoice &amp; data intake</div>
+                    </div>
+                    <div style="background:#0F172A;border:1px solid rgba(255,255,255,0.06);border-radius:6px;padding:8px 10px;">
+                      <div style="color:#94A3B8;font-size:10px;text-transform:uppercase;">Reconciliation Cycle</div>
+                      <div style="color:#38BDF8;font-weight:700;font-size:14px;">From 3 days to &lt;2 min</div>
+                      <div style="color:#64748B;font-size:9.5px;">0.00% formula discrepancy</div>
+                    </div>
+                  </div>
+                  <div style="background:rgba(37,99,235,0.1);border-left:3px solid #2563EB;padding:8px 10px;border-radius:4px;font-size:11px;color:#CBD5E1;line-height:1.5;">
+                    <strong>Governance Note:</strong> Systems operate with strictly idempotent retries, full cryptographic audit logs, and compliance-ready data serialization (OAS 3.1 &amp; ISO timestamps).
+                  </div>
                 </div>
+
               </div>
             </div>
 

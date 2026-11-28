@@ -192,11 +192,24 @@ const Projects = {
       </div>`;
     }).join('');
 
+    const proofBadgeMap = {
+      'xnk-cashew': '🛡️ 84+ Periods Audited · 99.8% Accuracy',
+      'see-content-connector': '⚡ Self-Healing OAuth · Zero Dropped',
+      'fund-portfolio': '📈 2,000+ Files · 100K GPU Paths',
+      'see-notion': '🤖 Bi-directional Sync · 100% Adoption',
+      'ai-meeting': '🎙️ Whisper large-v3 · 98% Action Capture',
+      'job-scraping': '🌐 10K+ Scraped Jobs · Daily Trends'
+    };
+    const proofBadge = proofBadgeMap[project.id] 
+      ? `<span style="position:absolute;top:10px;right:10px;z-index:3;background:rgba(15,23,42,0.85);backdrop-filter:blur(6px);color:#60A5FA;border:1px solid rgba(59,130,246,0.4);font-family:var(--font-mono);font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;">${proofBadgeMap[project.id]}</span>`
+      : '';
+
     return `
     <div class="project-card reveal" data-id="${project.id}" data-categories='${JSON.stringify(project.category)}' data-year="${project.year}" data-name="${Utils.sanitize(name)}">
       <div class="card-accent-line"></div>
-      <div class="card-thumbnail">
+      <div class="card-thumbnail" style="position:relative;">
         <div class="card-thumbnail-overlay"></div>
+        ${proofBadge}
         ${thumbHTML}
       </div>
       <div class="card-body">

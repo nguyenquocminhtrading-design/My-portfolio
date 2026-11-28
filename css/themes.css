@@ -1,14 +1,14 @@
 /* ============================================================
-   DARK THEME OVERRIDES — Minimalist Technical Monochrome + Electric Blue
+   DARK THEME OVERRIDES — Template 2: Platinum Minimalist & Royal Blue
    Applied via [data-theme="dark"] on <html>
    ============================================================ */
 
 [data-theme="dark"] {
-  --color-bg:            #090D16;
+  --color-bg:            #0B1120;
   --color-bg-secondary:  #0F172A;
   --color-bg-tertiary:   #1E293B;
   --color-surface:       #0F172A;
-  --color-surface-raised:#162032;
+  --color-surface-raised:#1E293B;
   --color-border:        rgba(255, 255, 255, 0.08);
   --color-border-subtle: rgba(255, 255, 255, 0.04);
   --color-divider:       rgba(255, 255, 255, 0.08);
@@ -16,29 +16,29 @@
   --color-text-primary:  #F8FAFC;
   --color-text-secondary:#94A3B8;
   --color-text-muted:    #64748B;
-  --color-text-inverse:  #090D16;
-  --color-text-accent:   #38BDF8;
-  --color-text-code:     #7DD3FC;
+  --color-text-inverse:  #0B1120;
+  --color-text-accent:   #60A5FA;
+  --color-text-code:     #93C5FD;
 
   --color-accent:        #2563EB;
-  --color-accent-hover:  #38BDF8;
-  --color-accent-subtle: rgba(56, 189, 248, 0.12);
-  --color-accent-border: rgba(56, 189, 248, 0.30);
+  --color-accent-hover:  #3B82F6;
+  --color-accent-subtle: rgba(37, 99, 235, 0.15);
+  --color-accent-border: rgba(37, 99, 235, 0.35);
 
-  --color-success:       #22C55E;
-  --color-success-bg:    rgba(34, 197, 94, 0.12);
-  --color-warning:       #F59E0B;
-  --color-warning-bg:    rgba(245, 158, 11, 0.12);
-  --color-info:          #38BDF8;
-  --color-info-bg:       rgba(56, 189, 248, 0.12);
-  --color-danger:        #EF4444;
-  --color-danger-bg:     rgba(239, 68, 68, 0.12);
+  --color-success:       #16A34A;
+  --color-success-bg:    rgba(22, 163, 74, 0.15);
+  --color-warning:       #D97706;
+  --color-warning-bg:    rgba(217, 119, 6, 0.15);
+  --color-info:          #2563EB;
+  --color-info-bg:       rgba(37, 99, 235, 0.15);
+  --color-danger:        #DC2626;
+  --color-danger-bg:     rgba(220, 38, 38, 0.15);
 
-  --shadow-xs:  0 1px 2px rgba(0,0,0,0.40);
-  --shadow-sm:  0 1px 4px rgba(0,0,0,0.45);
-  --shadow-md:  0 4px 12px rgba(0,0,0,0.50);
-  --shadow-lg:  0 8px 24px rgba(0,0,0,0.55);
-  --shadow-xl:  0 16px 48px rgba(0,0,0,0.60);
-  --shadow-card:0 1px 3px rgba(0,0,0,0.40), 0 0 0 1px rgba(255,255,255,0.06);
-  --shadow-accent:0 4px 20px rgba(56, 189, 248, 0.25);
+  --shadow-xs:  0 1px 2px rgba(0,0,0,0.30);
+  --shadow-sm:  0 1px 4px rgba(0,0,0,0.35);
+  --shadow-md:  0 4px 12px rgba(0,0,0,0.40);
+  --shadow-lg:  0 8px 24px rgba(0,0,0,0.45);
+  --shadow-xl:  0 16px 48px rgba(0,0,0,0.50);
+  --shadow-card:0 1px 3px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.06);
+  --shadow-accent:0 4px 20px rgba(37, 99, 235, 0.30);
 }
