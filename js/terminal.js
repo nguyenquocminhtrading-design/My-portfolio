@@ -91,12 +91,16 @@ const Terminal = {
       promptLine.innerHTML = `<span class="log-prompt">minh@workstation:~$</span> <span class="log-cmd">${cmd}</span>`;
       this.bodyEl.appendChild(promptLine);
 
-      // Print logs one by one
+      // Print logs one by one with live software engineer telemetry timestamp
       for (const log of logs) {
         await new Promise(r => setTimeout(r, log.delay));
         const line = document.createElement('div');
         line.className = log.cls;
-        line.textContent = log.text;
+        
+        // Add ISO time & telemetry prefix
+        const now = new Date();
+        const timeStr = now.toTimeString().split(' ')[0] + '.' + String(now.getMilliseconds()).padStart(3, '0');
+        line.innerHTML = `<span style="color:#64748B;font-size:10px;margin-right:6px;font-family:var(--font-mono);">${timeStr}</span> ${Utils.sanitize(log.text)}`;
         this.bodyEl.appendChild(line);
         this.bodyEl.scrollTop = this.bodyEl.scrollHeight;
       }

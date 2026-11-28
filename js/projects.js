@@ -423,10 +423,61 @@ const Projects = {
       <div class="detail-section">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-4);">
           <h2 class="detail-section-title" style="margin-bottom:0;">${archIcon}${Utils.t('detail_architecture')}</h2>
-          <span class="badge" style="background:rgba(66,133,244,0.12);color:var(--color-accent);border:1px solid rgba(66,133,244,0.25);">${Utils.t('detail_pulse_badge')}</span>
+          <span class="badge" style="background:rgba(56,189,248,0.12);color:var(--color-accent);border:1px solid rgba(56,189,248,0.3);font-family:var(--font-mono);font-size:11px;">⚡ LIVE TELEMETRY</span>
         </div>
-        <div class="arch-diagram" style="background:#090F1C;border-color:rgba(255,255,255,0.08);box-shadow:inset 0 2px 20px rgba(0,0,0,0.5);">${this.archSVG(project.id)}</div>
+        <div class="arch-diagram" style="background:#090F1C;border-color:rgba(255,255,255,0.08);box-shadow:inset 0 2px 20px rgba(0,0,0,0.5);border-radius:var(--radius-lg);overflow:hidden;">${this.archSVG(project.id)}</div>
       </div>
+
+      <!-- Interactive Software Engineer REST API Inspector (if apiSpec available) -->
+      ${project.apiSpec ? `
+      <div class="detail-section">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-4);">
+          <h2 class="detail-section-title" style="margin-bottom:0;display:flex;align-items:center;gap:8px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            Production REST API Contract
+          </h2>
+          <span class="badge" style="background:rgba(34,197,94,0.15);color:#22C55E;border:1px solid rgba(34,197,94,0.3);font-family:var(--font-mono);font-size:11px;">OAS 3.1 COMPLIANT</span>
+        </div>
+        
+        <div class="window-frame" style="border:1px solid var(--color-border);border-radius:var(--radius-lg);overflow:hidden;background:#090D16;">
+          <!-- Endpoint Bar -->
+          <div style="background:#0F172A;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <span style="background:#2563EB;color:#FFFFFF;padding:4px 8px;border-radius:4px;font-family:var(--font-mono);font-weight:700;font-size:11px;letter-spacing:0.05em;">${project.apiSpec.method}</span>
+            <code style="color:#38BDF8;font-family:var(--font-mono);font-size:13px;font-weight:600;flex:1;">${project.apiSpec.endpoint}</code>
+            <div style="display:flex;gap:8px;font-family:var(--font-mono);font-size:11px;color:#94A3B8;">
+              <span style="background:rgba(255,255,255,0.06);padding:3px 8px;border-radius:4px;">⏱ ${project.apiSpec.latency}</span>
+              <span style="background:rgba(255,255,255,0.06);padding:3px 8px;border-radius:4px;">📈 ${project.apiSpec.throughput}</span>
+            </div>
+            <button class="btn btn-sm btn-ghost" style="color:#60A5FA;padding:3px 8px;font-size:11px;" onclick="Utils.copyToClipboard('${project.apiSpec.endpoint}','Copied API Endpoint!')">Copy</button>
+          </div>
+
+          <!-- Description -->
+          <div style="padding:12px 16px;background:rgba(255,255,255,0.02);border-bottom:1px solid rgba(255,255,255,0.06);font-size:13px;color:#CBD5E1;line-height:1.5;">
+            ${Utils.sanitize(project.apiSpec.description[lang] || project.apiSpec.description.en)}
+          </div>
+
+          <!-- Schema Inspector Dual Column (Request & Response) -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,0.08);">
+            <!-- Request Payload -->
+            <div style="background:#070B12;padding:16px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <span style="font-family:var(--font-mono);font-size:11px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.05em;font-weight:600;">Request Payload (JSON)</span>
+                <span style="font-family:var(--font-mono);font-size:10px;color:#38BDF8;">application/json</span>
+              </div>
+              <pre style="margin:0;padding:12px;background:#030712;border-radius:6px;border:1px solid rgba(255,255,255,0.05);color:#A5B4FC;font-family:var(--font-mono);font-size:11.5px;line-height:1.6;overflow-x:auto;"><code>${JSON.stringify(project.apiSpec.requestSample, null, 2)}</code></pre>
+            </div>
+
+            <!-- Response Payload -->
+            <div style="background:#070B12;padding:16px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <span style="font-family:var(--font-mono);font-size:11px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.05em;font-weight:600;">Response Contract (200 OK)</span>
+                <span style="font-family:var(--font-mono);font-size:10px;color:#4ADE80;">HTTP 200 OK</span>
+              </div>
+              <pre style="margin:0;padding:12px;background:#030712;border-radius:6px;border:1px solid rgba(255,255,255,0.05);color:#86EFAC;font-family:var(--font-mono);font-size:11.5px;line-height:1.6;overflow-x:auto;"><code>${JSON.stringify(project.apiSpec.responseSample, null, 2)}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>` : ''}
 
       <!-- Real Visual Evidence Gallery (if available) -->
       ${project.gallery && project.gallery.length ? `

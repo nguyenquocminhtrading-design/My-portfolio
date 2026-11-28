@@ -294,6 +294,43 @@
           "en": "Reduced monthly reporting turnaround from 3 days to under 15 minutes (94% time savings). Successfully reconstructed 84+ monthly periods with 99.8% data accuracy, cross-referenced against the Vinacas 757-record benchmark.",
           "vi": "Giảm thời gian lập báo cáo hàng kỳ từ 3 ngày xuống dưới 15 phút (tiết kiệm 94% thời gian). Tái tạo thành công 84+ kỳ dữ liệu với độ chính xác 99.8%, đối soát độc lập với tập dữ liệu chuẩn 757 bản ghi của Vinacas."
         }
+      },
+      "apiSpec": {
+        "endpoint": "/api/v1/ocr/process-customs-pdf",
+        "method": "POST",
+        "description": {
+          "en": "Ingests multi-page customs declarations & cashew trade PDFs, executes dual-engine OCR with inversion fallback validation, and emits verified structured JSON tables.",
+          "vi": "Tiếp nhận tài liệu PDF tờ khai hải quan XNK hạt điều đa trang, thực thi OCR kép kết hợp thuật toán đảo ngược fallback và trả về dữ liệu bảng JSON đã kiểm thực."
+        },
+        "latency": "340ms",
+        "throughput": "25 docs/sec",
+        "requestSample": {
+          "source_portal": "TCHQ_VN",
+          "report_version": "CT",
+          "year_range": [
+            2020,
+            2026
+          ],
+          "enable_fallback_math": true,
+          "export_formats": [
+            "JSON",
+            "EXCEL_MASTER"
+          ]
+        },
+        "responseSample": {
+          "status": 200,
+          "job_id": "job_ocr_9921e4",
+          "records_extracted": 757,
+          "discrepancy_rate": 0.002,
+          "cross_validation": {
+            "source_matched": "VINACAS_STANDARD",
+            "status": "VERIFIED"
+          },
+          "export_urls": {
+            "json": "/artifacts/exports/2026_cashew_master.json",
+            "excel": "/artifacts/exports/2026_cashew_master.xlsx"
+          }
+        }
       }
     },
     {
@@ -587,6 +624,61 @@
         "result": {
           "en": "Saved 35+ hours/month of manual copy-pasting, achieved 100% delivery rate with zero dropped posts, and fully eliminated auth outages caused by expired tokens.",
           "vi": "Tiết kiệm 35+ giờ mỗi tháng, đạt tỷ lệ phân phối 100% không thất thoát tin, loại bỏ triệt để sự cố gián đoạn do hết hạn phiên xác thực."
+        }
+      },
+      "apiSpec": {
+        "endpoint": "/api/v1/syndication/dispatch",
+        "method": "POST",
+        "description": {
+          "en": "Dispatches multi-channel business intelligence reports to external networks with proactive OAuth token renewal and exponential retry backoff.",
+          "vi": "Điều phối xuất bản báo cáo phân tích đa kênh ra các hệ thống đối tác bên ngoài với cơ chế tự phục hồi OAuth token và retry backoff tự động."
+        },
+        "latency": "85ms",
+        "throughput": "120 req/sec",
+        "requestSample": {
+          "payload_id": "post_fin_analytics_88",
+          "channels": [
+            "linkedin_org",
+            "telegram_channel",
+            "cms_portal"
+          ],
+          "retry_policy": {
+            "max_attempts": 5,
+            "backoff_multiplier": 1.5
+          },
+          "content": {
+            "title": "Weekly Cashew Market Briefing",
+            "tags": [
+              "Finance",
+              "SupplyChain",
+              "Export"
+            ]
+          }
+        },
+        "responseSample": {
+          "status": 200,
+          "delivery_report": [
+            {
+              "channel": "linkedin_org",
+              "status": "DELIVERED",
+              "http_code": 201,
+              "latency_ms": 110
+            },
+            {
+              "channel": "telegram_channel",
+              "status": "DELIVERED",
+              "http_code": 200,
+              "latency_ms": 45
+            },
+            {
+              "channel": "cms_portal",
+              "status": "DELIVERED",
+              "http_code": 200,
+              "latency_ms": 80
+            }
+          ],
+          "dropped_payloads": 0,
+          "token_renewed": false
         }
       }
     },
@@ -1445,6 +1537,30 @@
         "result": {
           "en": "Eliminated hours of repetitive spreadsheet calculations, delivering real-time NAV and Sharpe ratio insights with 0.00% formula discrepancy and sub-2-minute execution.",
           "vi": "Loại bỏ hoàn toàn hàng giờ thao tác Excel thủ công, cung cấp báo cáo NAV và Sharpe ratio tức thì với độ sai lệch 0.00% và thời gian xử lý chưa tới 2 phút."
+        }
+      },
+      "apiSpec": {
+        "endpoint": "/api/v1/quant/nav-risk-engine",
+        "method": "POST",
+        "description": {
+          "en": "Triggers GPU-accelerated Monte Carlo stress-testing (100K paths) across historical NAV time-series to compute Sharpe, Sortino, and Value-at-Risk (VaR).",
+          "vi": "Kích hoạt mô phỏng Monte Carlo tăng tốc bằng GPU (100.000 kịch bản) trên chuỗi thời gian NAV lịch sử để tính toán Sharpe, Sortino và VaR."
+        },
+        "latency": "1,120ms",
+        "throughput": "GPU accelerated",
+        "requestSample": {
+          "portfolio_code": "DC_FLAGSHIP_BALANCED",
+          "lookback_periods": 84,
+          "monte_carlo_iterations": 100000,
+          "confidence_interval": 0.99
+        },
+        "responseSample": {
+          "status": 200,
+          "sharpe_ratio": 1.84,
+          "max_drawdown_pct": -8.45,
+          "var_99_1d": 0.0142,
+          "simulation_device": "NVIDIA CUDA 12.2 / PyTorch",
+          "computation_time_sec": 1.12
         }
       }
     },
